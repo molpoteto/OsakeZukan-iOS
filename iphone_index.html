@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon_180.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="icon_120.png">
+    <title>おさけずかん</title>
+    <link rel="manifest" href="./iphone_manifest.json">
+    <link rel="stylesheet" href="./iphone_style.css">
+</head>
+<body>
+    <!-- ずかん一覧画面 -->
+    <div id="screen-dex" class="screen active">
+        <div class="app-header">
+            <h1>おさけずかん</h1>
+        </div>
+        <div class="scroll-body">
+            <div class="search-bar mt-12">
+                <input type="text" id="search-input" class="search-input" placeholder="なまえ、蔵元、タグで検索...">
+                <div class="view-toggle">
+                    <button class="view-btn active" data-view="grid">📱</button>
+                    <button class="view-btn" data-view="list">📄</button>
+                </div>
+            </div>
+            <div class="filter-chips" id="dex-filter-types">
+                <button class="chip active" data-type="all">✨ すべて</button>
+                <button class="chip" data-type="日本酒">🍶 日本酒</button>
+                <button class="chip" data-type="ビール">🍺 ビール</button>
+                <button class="chip" data-type="ワイン">🍷 ワイン</button>
+                <button class="chip" data-type="焼酎">🍠 焼酎</button>
+                <button class="chip" data-type="ウイスキー">🥃 ウイスキー</button>
+                <button class="chip" data-type="リキュール">🍸 リキュール</button>
+                <button class="chip" data-type="その他">🍹 その他</button>
+            </div>
+            <!-- Grid View -->
+            <div id="dex-grid" class="dex-grid"></div>
+            <!-- List View -->
+            <div id="dex-list" class="dex-list" style="display:none;"></div>
+        </div>
+        <button id="fab-add" class="fab">+</button>
+    </div>
+
+    <!-- 今日の1本画面 -->
+    <div id="screen-today" class="screen">
+        <div class="app-header">
+            <h1>今日の1本</h1>
+        </div>
+        <div id="today-container" class="today-content">
+            <!-- JSで生成 -->
+        </div>
+    </div>
+
+    <!-- 登録画面 -->
+    <div id="screen-reg" class="screen">
+        <div class="app-header">
+            <button id="btn-cancel-reg" class="icon-btn">×</button>
+            <h1 style="text-align:center; font-size:16px;">あたらしいお酒</h1>
+            <div style="width:40px;"></div>
+        </div>
+        <div class="form-screen-body">
+            <form id="reg-form">
+                <!-- 写真 -->
+                <div class="form-section">
+                    <div class="section-title">しゃしん</div>
+                    <div style="display: flex; gap: 8px;" id="upload-buttons-container">
+                        <label class="img-upload-area" style="flex: 1; padding: 16px; margin-bottom: 0;">
+                            <div class="upload-placeholder" style="gap: 8px;">
+                                <span style="font-size:28px;">📸</span>
+                                <span style="font-size:12px; font-weight:bold;">カメラで撮影</span>
+                            </div>
+                            <input type="file" id="reg-file-camera" accept="image/*" capture="environment" style="display:none;">
+                        </label>
+                        <label class="img-upload-area" style="flex: 1; padding: 16px; margin-bottom: 0;">
+                            <div class="upload-placeholder" style="gap: 8px;">
+                                <span style="font-size:28px;">🖼️</span>
+                                <span style="font-size:12px; font-weight:bold;">写真を選ぶ</span>
+                            </div>
+                            <input type="file" id="reg-file-gallery" accept="image/*" style="display:none;">
+                        </label>
+                    </div>
+                    <div id="reg-img-thumbs" class="img-thumbs"></div>
+                    <div id="ocr-banner" class="ocr-banner" style="display:none;">
+                        <div class="ocr-spinner"></div>
+                        ラベルから情報を読み取っていますわ…
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">きほん情報</div>
+                    <div class="mt-8">
+                        <label class="form-label">なまえ（銘柄） *</label>
+                        <input type="text" id="reg-name" class="form-input" required>
+                    </div>
+                    <div class="mt-12">
+                        <label class="form-label">うまれたばしょ（蔵元・産地）</label>
+                        <input type="text" id="reg-brewery" class="form-input" list="brewery-list">
+                        <datalist id="brewery-list"></datalist>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">タイプ・あじわい</div>
+                    <div class="type-select-grid" id="reg-type-grid">
+                        <button type="button" class="type-select-btn active" data-type="日本酒">🍶 日本酒</button>
+                        <button type="button" class="type-select-btn" data-type="ビール">🍺 ビール</button>
+                        <button type="button" class="type-select-btn" data-type="ワイン">🍷 ワイン</button>
+                        <button type="button" class="type-select-btn" data-type="焼酎">🍠 焼酎</button>
+                        <button type="button" class="type-select-btn" data-type="ウイスキー">🥃 ウイスキー</button>
+                        <button type="button" class="type-select-btn" data-type="リキュール">🍸 リキュール</button>
+                        <button type="button" class="type-select-btn" data-type="その他">🍹 その他</button>
+                    </div>
+                    <div class="mt-12">
+                        <div class="flex items-center" style="justify-content: space-between;">
+                            <label class="form-label" style="margin:0;">あじわいタグ</label>
+                            <button type="button" id="btn-manage-tags" style="background:none;border:none;color:var(--text3);font-size:16px;cursor:pointer;">⚙️</button>
+                        </div>
+                        <div class="flavor-tag-grid mt-8" id="reg-flavor-grid"></div>
+                        <div class="add-tag-row">
+                            <input type="text" id="input-new-tag" class="tag-input" placeholder="新しいタグ...">
+                            <button type="button" id="btn-add-tag" class="tag-add-btn">追加</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">出会いの記録</div>
+                    <div class="flex gap-8">
+                        <div class="w-full">
+                            <label class="form-label">であった日</label>
+                            <input type="date" id="reg-date" class="form-input">
+                        </div>
+                        <div class="w-full">
+                            <label class="form-label">であった場所</label>
+                            <input type="text" id="reg-place" class="form-input" placeholder="居酒屋、酒屋など">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">相性・評価</div>
+                    <div class="mt-8">
+                        <label class="form-label">なつき度（好み）</label>
+                        <div class="star-rating-edit mt-8">
+                            <div class="star on" data-val="1">★</div>
+                            <div class="star on" data-val="2">★</div>
+                            <div class="star on" data-val="3">★</div>
+                            <div class="star" data-val="4">★</div>
+                            <div class="star" data-val="5">★</div>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <label class="form-label">こうかばつぐん（合う料理）</label>
+                        <input type="text" id="reg-good" class="form-input" placeholder="お刺身、チーズなど">
+                    </div>
+                    <div class="mt-12">
+                        <label class="form-label">いまひとつ（合わない料理）</label>
+                        <input type="text" id="reg-bad" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-title">ずかん説明</div>
+                    <textarea id="reg-desc" class="form-input form-textarea" placeholder="お酒の感想や特徴を自由に書いてくださいませ"></textarea>
+                </div>
+
+                <button type="submit" class="action-btn btn-primary" style="width:100%; padding:16px;">ずかんに登録する</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 詳細画面 -->
+    <div id="screen-detail" class="screen">
+        <div class="detail-header">
+            <button id="btn-back-detail" class="back-btn">←</button>
+            <div style="flex:1;"></div>
+            <button id="btn-tts" class="icon-btn">🔊</button>
+        </div>
+        <div class="detail-scroll">
+            <div class="img-slider">
+                <div class="img-slider-track" id="detail-slider"></div>
+            </div>
+            
+            <div class="detail-panel">
+                <div class="detail-name-row">
+                    <div class="detail-name" id="detail-name">名前</div>
+                    <div class="detail-num" id="detail-num">No.000</div>
+                </div>
+                <div class="detail-types" id="detail-types"></div>
+                <div id="detail-stars" style="font-size: 20px;"></div>
+
+                <div class="info-section">
+                    <div class="info-row">
+                        <div class="info-label">うまれたばしょ</div>
+                        <div class="info-value" id="detail-brewery"></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="info-row">
+                        <div class="info-label">であった場所</div>
+                        <div class="info-value" id="detail-place"></div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="info-row">
+                        <div class="info-label">であった日</div>
+                        <div class="info-value" id="detail-date"></div>
+                    </div>
+                </div>
+
+                <div class="encounter-count">
+                    <span>これまでに出会った数：</span>
+                    <button class="icon-btn" id="btn-enc-minus" style="width:28px;height:28px;font-size:14px;background:var(--card2);">-</button>
+                    <span class="count-badge" id="detail-encounters">1</span>
+                    <button class="icon-btn" id="btn-enc-plus" style="width:28px;height:28px;font-size:14px;background:var(--card2);">+</button>
+                </div>
+
+                <div style="margin-top: 12px; margin-bottom: 4px;">
+                    <button class="action-btn btn-secondary" id="btn-edit-sake" style="width:100%; padding: 10px;">✏️ 内容を修正する</button>
+                </div>
+
+                <div class="pairing-box">
+                    <div class="pairing-title pairing-good">▼ こうかばつぐん（合う料理）</div>
+                    <div class="pairing-text" id="detail-good-food"></div>
+                    <div class="divider mt-8" style="margin-bottom:8px;"></div>
+                    <div class="pairing-title pairing-bad">▼ いまひとつ（合わない料理）</div>
+                    <div class="pairing-text" id="detail-bad-food"></div>
+                </div>
+
+                <div class="desc-box">
+                    <div class="desc-label">ずかん説明</div>
+                    <div class="desc-text" id="detail-desc"></div>
+                </div>
+            </div>
+            
+            <div class="detail-actions">
+                <button class="action-btn btn-gold" id="btn-meet-again" style="width:100%;">もう一度であった</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- タグ管理画面 -->
+    <div id="screen-tags" class="screen">
+        <div class="app-header">
+            <h1>タグの管理</h1>
+        </div>
+        <div class="scroll-body">
+            <div id="tags-manage-list" style="padding: 16px 0;"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <button class="nav-btn" data-target="tags">
+            <span class="nav-icon">🏷️</span>
+            <span>タグ編集</span>
+        </button>
+        <button class="nav-btn active" data-target="dex">
+            <span class="nav-icon">📖</span>
+            <span>ずかん</span>
+        </button>
+        <button class="nav-btn" data-target="today">
+            <span class="nav-icon">✨</span>
+            <span>今日の1本</span>
+        </button>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="./iphone_app.js"></script>
+</body>
+</html>

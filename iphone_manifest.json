@@ -1,0 +1,26 @@
+{
+  "name": "おさけずかん",
+  "short_name": "おさけずかん",
+  "description": "出会ったお酒をポケモンずかん風にコレクションするアプリ",
+  "start_url": "./iphone_index.html",
+  "display": "standalone",
+  "background_color": "#fff5f5",
+  "theme_color": "#e34b56",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "food"],
+  "lang": "ja"
+}
